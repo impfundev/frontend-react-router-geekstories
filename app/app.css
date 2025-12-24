@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+html,
+body {
+}
+
+@keyframes fade-up-keyframe {
+  0% {
+    opacity: 0;
+    transform: translateY(20px); /* Mulai 20px dari bawah */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-down-keyframe {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px); /* Mulai 20px dari atas */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  .animate-fade-up {
+    animation: fade-up-keyframe 0.6s ease-out forwards;
+  }
+
+  .animate-fade-down {
+    animation: fade-down-keyframe 0.6s ease-out forwards;
+  }
+
+  .fade {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease;
+  }
+
+  .fade.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tox {
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box;
+}
